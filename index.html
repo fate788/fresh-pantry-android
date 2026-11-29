@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f3e9">
+  <meta name="description" content="鲜期，记录家里的食材和到期日，出门前列好购物清单。">
+  <title>鲜期 · 食材与购物清单</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="mast"><div class="shell">
+    <a class="brand" href="https://fate788.github.io/personal-blog/projects/fresh/index.html"><span aria-hidden="true">🍑</span><b>鲜期</b></a>
+    <a href="https://fate788.github.io/personal-blog/projects/fresh/index.html">作品与 APK <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main class="shell" id="kitchen">
+    <div class="topline"><span id="today"></span><span class="mode">网页体验</span></div>
+    <h1>家里的食材</h1>
+    <nav class="tabs" aria-label="厨房导航">
+      <button type="button" data-tab="pantry" aria-pressed="true">食材</button><button type="button" data-tab="shops" aria-pressed="false">购物清单</button>
+    </nav>
+    <section id="pantry" aria-labelledby="pantry-title">
+      <div class="hero">
+        <div class="hero-copy"><p>先留意这些</p><strong id="soon-count" aria-live="polite">0</strong><span> 件已到期或两天内到期</span><button type="button" id="show-soon" aria-pressed="false">查看临期食材 <span aria-hidden="true">→</span></button></div>
+        <div class="art" aria-hidden="true"><div class="orb"></div><div class="peach"><i></i></div><div class="berry"></div><div class="spark s1">✧</div><div class="spark s2">✦</div></div>
+      </div>
+      <div class="summary"><div><h2 id="pantry-title">食材清单</h2><p id="food-count" aria-live="polite">0 件食材</p></div><button type="button" class="primary" id="add" aria-label="添加食材">＋ 添加食材</button></div>
+      <div class="zones" role="group" aria-label="储存区域"><button type="button" data-filter="all" aria-pressed="true">全部</button><button type="button" data-filter="fridge" aria-pressed="false">冷藏</button><button type="button" data-filter="freezer" aria-pressed="false">冷冻</button><button type="button" data-filter="pantry" aria-pressed="false">常温</button></div>
+      <div id="foods" class="rows"></div>
+      <div class="empty" id="empty-food"><p>还没有食材。可以手动添加，也可以先看样例。</p><button type="button" id="load-sample" class="outline">添加示例</button></div>
+    </section>
+    <section id="shops" aria-labelledby="shopping-title" hidden>
+      <div class="shopping-hero"><div><p>出门前看一眼</p><h2 id="shopping-title">购物清单</h2><p id="grocery-summary" aria-live="polite"></p></div><span aria-hidden="true">🛍</span></div>
+      <form id="grocery-form" class="grocery-form"><label for="item">要买什么？</label><div><input id="item" name="item" maxlength="60" autocomplete="off" placeholder="例如 牛奶"><button class="primary" type="submit">加入清单</button></div></form>
+      <ul id="groceries" class="rows"></ul>
+    </section>
+    <div id="snackbar" class="snackbar" hidden><span id="feedback" role="status"></span><button type="button" id="undo" hidden>撤销</button></div>
+    <footer>记录保存在当前浏览器。手机上的定时提醒请使用 Android 应用。</footer>
+  </main>
+  <dialog id="food-dialog" aria-labelledby="form-title">
+    <form id="food-form" method="dialog">
+      <h2 id="form-title">添加食材</h2>
+      <label>食材名称<input name="name" maxlength="60" required autocomplete="off" placeholder="例如 蓝莓"></label>
+      <label>数量<input name="quantity" maxlength="24" autocomplete="off" placeholder="例如 1 盒"></label>
+      <fieldset><legend>储存区域</legend><div class="radio"><label><input type="radio" name="zone" value="fridge" checked><span>冷藏</span></label><label><input type="radio" name="zone" value="freezer"><span>冷冻</span></label><label><input type="radio" name="zone" value="pantry"><span>常温</span></label></div></fieldset>
+      <label>到期日期<input name="expiry" type="date" required min="1900-01-01" max="2200-12-31"></label>
+      <div class="dialog-actions"><button type="button" id="cancel" class="outline">取消</button><button type="submit" class="primary">保存食材</button></div>
+    </form>
+  </dialog>
+  <noscript>开启 JavaScript 后可以体验食材记录。</noscript>
+</body>
+</html>

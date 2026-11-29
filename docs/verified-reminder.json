@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-11-29T04:16:03.622596+00:00",
+  "androidSdk": 35,
+  "apkSha256": "dfa765cec575950acf43a21d65b70f7368dede2429f4115056859e82b4df461f",
+  "method": "Instrumentation triggered the private Android reminder receiver. The device clock was unchanged.",
+  "checks": {
+    "notificationPostedForDueFood": true,
+    "includesTomorrowAndExcludesLaterDates": true,
+    "excludesRemovedFoods": true,
+    "silentChannel": true,
+    "sameDayDuplicateSuppressed": true,
+    "disabledReminderSuppressed": true
+  }
+}

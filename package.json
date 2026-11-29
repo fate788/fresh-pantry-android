@@ -1,0 +1,10 @@
+{
+  "name": "fresh-pantry-android",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build:preview": "node build.mjs"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "runner": "Android Emulator",
+  "androidSdk": 35,
+  "apkSha256": "dfa765cec575950acf43a21d65b70f7368dede2429f4115056859e82b4df461f",
+  "verifiedAt": "2026-11-29T04:15:36.793665+00:00",
+  "checks": {
+    "pantry": {
+      "added": "Yogurt-QA",
+      "processRestartRetained": true,
+      "editedQuantity": "3",
+      "usedUp": true,
+      "explicitSample": true,
+      "priorityThroughTwoDays": true
+    },
+    "shopping": {
+      "added": "Carrot-QA",
+      "checked": true,
+      "reopenRetained": true
+    },
+    "reminders": {
+      "defaultOff": true,
+      "enabled": true,
+      "alarmRegistered": true
+    }
+  }
+}
